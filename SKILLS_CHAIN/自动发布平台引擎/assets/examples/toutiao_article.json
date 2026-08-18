@@ -1,0 +1,21 @@
+{
+  "task_id": "toutiao-article-example-001",
+  "platform": "toutiao",
+  "content_type": "article",
+  "payload": {
+    "title": "AI 工作者每日简报：5 款新工具值得关注",
+    "content_html": "<h2>今日要点</h2><p>过去 24 小时内，AI 工具生态出现 5 个值得关注的新动作：</p><ul><li><strong>工具 A</strong>：开源了新的代码补全模型，对标 Copilot</li><li><strong>工具 B</strong>：发布了多模态图像生成 API</li><li><strong>工具 C</strong>：向量数据库性能提升 3 倍</li></ul><h2>适用场景</h2><p>这些工具尤其适合独立开发者与一人公司场景。</p>",
+    "cover_image": "<WORKSPACE>/_workbuddy_runtime/sample_cover.jpg",
+    "abstract": "盘点 5 款今日新发布的 AI 工具，覆盖代码、图像、向量数据库等方向，适合独立开发者与一人公司场景。",
+    "tags": ["AI工具", "独立开发", "效率"],
+    "category": "科技",
+    "original": true,
+    "disable_comment": false,
+    "ai_disclosure": true
+  },
+  "options": {
+    "dry_run": false,
+    "timeout_seconds": 120,
+    "screenshot_steps": true
+  }
+}

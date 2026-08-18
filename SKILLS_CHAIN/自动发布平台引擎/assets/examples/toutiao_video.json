@@ -1,0 +1,18 @@
+{
+  "task_id": "toutiao-video-example-001",
+  "platform": "toutiao",
+  "content_type": "video",
+  "payload": {
+    "video_path": "<WORKSPACE>/_workbuddy_runtime/sample_video.mp4",
+    "title": "3 分钟看懂 AI 工具链的新变化",
+    "description": "本期梳理本周 AI 工具圈的重要更新，包含代码补全、图像生成、向量数据库三个方向。适合独立开发者与一人公司参考。",
+    "cover_image": "<WORKSPACE>/_workbuddy_runtime/sample_video_cover.jpg",
+    "tags": ["AI工具", "独立开发"],
+    "category": "科技",
+    "topic": "#头条视频激励企划#",
+    "original": true
+  },
+  "options": {
+    "timeout_seconds": 600
+  }
+}

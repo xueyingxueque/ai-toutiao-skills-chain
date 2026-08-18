@@ -1,0 +1,12 @@
+{"channel":"yanbai","expect":"pass","prompt":"画面主体是超大质量黑洞，环绕炽热橙白吸积盘，事件视界周围光线被引力透镜弯折，她的下颌缓缓下垂，肩膀向内收紧，背景深空纯黑，右侧留出深空留白。"}
+{"channel":"yanbai","expect":"error","prompt":"一个角色感到矛盾的场景，他很悲伤，内心矛盾地望着远方，背景是高级的。"}
+{"channel":"yanbai","expect":"warn","prompt":"一个高级感的大片感画面，氛围很好，治愈又震撼。"}
+{"channel":"S-T-02","expect":"error","prompt":"人物穿 #FFD400 衣服，底部留 8% 安全区，她很高级，no blur。"}
+{"channel":"S-T-02","expect":"pass","prompt":"一位身穿鲜艳亮黄长衫的女子立于竹影前，柔和的侧逆光勾出衣襟轮廓，她下颌微收，背景虚化青绿，右侧留白。"}
+{"channel":"video","expect":"error","prompt":"画面很震撼，极具史诗感，非常美，镜头极具张力。"}
+{"channel":"video","expect":"warn","prompt":"镜头缓慢推近她的脸，音乐渐强。"}
+{"channel":"video","expect":"pass","prompt":"镜头从她低垂的眼睫缓缓上摇到眉骨，低低频环境音渐强，她在静默中停顿两秒，再缓慢转身，弦乐慢板速度渐快，背景深空纯黑。"}
+{"channel":"yanbai","expect":"error","prompt":"她沿用上一镜的机位，承接前文的氛围，画面如上所述缓缓推进。"}
+{"channel": "video", "expect": "warn", "prompt": "推近再拉远再横移，环绕俯冲，全部中景中景中景。"}
+{"channel":"video","expect":"warn","prompt":"镜头环绕主体俯冲，急速跟拍，主体奔跑穿过街巷。"}
+{"channel":"video","expect":"warn","prompt":"前段结尾与后段拼接在一起，她转身走向门边。"}

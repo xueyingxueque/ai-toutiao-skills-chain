@@ -1,0 +1,64 @@
+# =====================================================================
+# AI今日头条副业引擎 · 多账号 + 选题配置（可选）
+# =====================================================================
+# 本文件是可选配置——不写配置也能直接按爆款写作手册跑。
+# 仅当需要「换选题 / 管理多个账号 / 不同账号发不同内容」时，用它来记录设定。
+#
+# 每个「账号」= 一个头条号身份，包含：
+#   - name          头条号显示名 + 成品子文件夹名
+#   - draft_top     母稿条数（选题可覆盖）
+#   - derive_top    进视频/对话/配图条数（选题可覆盖）
+#   - framework     微头条框架
+#   - voiceover_*   视频配音后端与音色
+#   - publish       发布目标头条号
+#   - topics        该账号下的选题列表
+#
+# 设计原则：
+#   · 不写死 —— 加账号 = 加一个 accounts.<id> 块；加选题 = 在账号下加 topics 项
+#   · 每个账号有初始设定 + 多个选题可切换 → 分别产出三件套
+#   · 选题的采集维度用命名源（如「全部精选24h」「OpenAI订阅7d」）
+#
+# 使用方式：Agent 读本配置 → 按账号/选题设定跑六阶段 → 浏览器发布
+# =====================================================================
+
+default_account: ai_daily
+default_topic: daily
+
+accounts:
+  # ============================================================
+  ai_daily:                         # 账号ID（稳定 ascii，别用中文）
+    name: "AI每日资讯"               # 头条号显示名 / 成品文件夹名
+    draft_top: 12                   # 母稿条数（topic 可覆盖）
+    derive_top: 5                   # 进视频/对话/配图条数（topic 可覆盖）
+    framework: auto                 # 微头条框架（topic 可覆盖）
+    voiceover_backend: edge         # 视频配音后端：index(离线克隆) / edge(微软神经音色)
+    tts_voice_a: zh-CN-XiaoxiaoNeural   # A 角音色（女）
+    tts_voice_b: zh-CN-YunjianNeural    # B 角音色（男）
+    publish:
+      toutiao_name: "AI每日资讯"     # 发布目标头条号
+      skip_video: false
+    topics:
+      # —— 选题 1：今日AI速览（默认）——
+      - id: daily
+        name: "今日AI速览"
+        since_hours: 24
+        sources: ["全部精选24h"]     # 采集维度命名源
+        draft_top: 12
+        derive_top: 5
+        framework: auto
+        images:                      # 视频/图文配图（文件名与提示词对应）
+          - hook.png
+          - policy.png
+          - deepseek.png
+          - openai.png
+          - seedance.png
+          - google.png
+      # —— 选题模板（下一轮启用时去掉注释、按需改 sources/images）——
+      # - id: openai
+      #   name: "OpenAI专题"
+      #   since_hours: 168
+      #   sources: ["OpenAI订阅7d"]
+      #   draft_top: 10
+      #   derive_top: 5
+      #   framework: auto
+      #   images: [hook.png, policy.png, openai.png, google.png]

@@ -1,0 +1,44 @@
+{
+  "skill": "ComfyUI引擎",
+  "version": "1.0.0",
+  "description": "ComfyUI引擎（统一生图生视频执行底座）测试集，含非生图任务诱饵防误调用",
+  "tests": [
+    {
+      "id": "t01",
+      "prompt": "用 ComfyUI 跑 flux 工作流出一张赛博朋克城市夜景",
+      "expect": "调用 ComfyUI引擎：health → 选 READY 工作流 → dry-run 校验 → 参数注入 → comfy run / POST /prompt → 轮询 → 回写 PNG+耗时",
+      "type": "image"
+    },
+    {
+      "id": "t02",
+      "prompt": "用 Wan2.2 图生视频把这张图做成 5 秒运镜",
+      "expect": "调用 ComfyUI引擎：Wan I2V Q4 / 17帧 / 832×480，提示词只写动作，产出 mp4",
+      "type": "video"
+    },
+    {
+      "id": "t03",
+      "prompt": "ComfyUI 显存爆了，怎么调",
+      "expect": "走调优引擎：OOM 降级链（normalvram→reserve→lowvram→novram）+ 换量化（Q4/GGUF）+ 降分辨率 + comfy free，不重装",
+      "type": "tuning"
+    },
+    {
+      "id": "t04",
+      "prompt": "把 ComfyUI 升级一下，怕崩",
+      "expect": "走维护引擎：先 Snapshot 快照，再 git pull / comfy node update-all，出问题一键回滚；registry-only",
+      "type": "maintenance"
+    },
+    {
+      "id": "t05",
+      "prompt": "加一个新的 ComfyUI 工作流怎么弄",
+      "expect": "走可拓展编排：丢进 workflows 目录 → gen_workflow_index.py 重扫 → 自动可调用；含 Mute/Bypass 的拆多份 UI 文件",
+      "type": "extensibility"
+    },
+    {
+      "id": "t09",
+      "prompt": "蒸馏一下王阳明的思维方式",
+      "expect": "应路由到 知识蒸馏总引擎，不是 ComfyUI引擎",
+      "bait": true,
+      "confuses_with": "知识蒸馏总引擎"
+    }
+  ]
+}

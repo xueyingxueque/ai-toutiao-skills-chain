@@ -1,0 +1,23 @@
+{
+  "baselines": {
+    "qwen_image_t2i": {
+      "profile": {"startup": "flux", "quant": "int8_convrot", "accel": []},
+      "baseline": {"elapsed_s": 36, "vram_peak_gb": null, "res": "1680x944"},
+      "updated": "2026-08-08",
+      "note": "本机实测基线（来自调优档案）"
+    },
+    "minimax_h3": {
+      "profile": {"startup": "video", "quant": null, "accel": []},
+      "baseline": {"elapsed_s": 85, "vram_peak_gb": null, "res": "512x512", "frames": 124, "steps": 10},
+      "updated": "2026-08-08",
+      "note": "本机实测 ~4.9s/it（RTX 4070S）"
+    },
+    "wan2.2_i2v": {
+      "profile": {"startup": "video", "quant": "q4", "accel": ["teacache"]},
+      "baseline": {"elapsed_s": 250, "vram_peak_gb": 11.7, "frames": 17, "res": "832x480"},
+      "updated": "2026-08-08",
+      "note": "Q4 非 FP8（12GB 显存实测）；待实测 async offload"
+    }
+  },
+  "degrade_history": []
+}

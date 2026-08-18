@@ -1,0 +1,53 @@
+# =====================================================================
+# AI今日头条副业引擎 · 引擎级默认设置（config_settings.yaml）
+# =====================================================================
+# 本文件存「不随账号变」的引擎默认值。账号/选题级覆盖 → config_accounts.yaml。
+# 优先级：topic 字段 > account 字段 > 本文件（引擎默认）。
+# =====================================================================
+
+# ---- 内容生产默认 ----
+production:
+  default_platform: "头条号"        # 主平台（本引擎只服务头条号）
+  draft_top: 12                     # 默认母稿条数
+  derive_top: 8                     # 默认精选条数（8 条精选策略）
+  long_article_words: 1500          # 长文章目标字数（1500 最佳）
+  micro_head_words: 250             # 微头条目标字数（180-280）
+  title_max_len: 30                 # 标题硬上限（平台物理限制）
+
+# ---- 写作风格默认（账号 DNA 覆盖在 06 规格）----
+style:
+  tone: "大白话"                    # 全形态通用：不堆术语，像朋友转述
+  first_person: true                # 允许第一人称个人视角（去 AI 味）
+  ai_taste_ratio: "<15%"            # 平台 AI 比例红线
+
+# ---- 配图默认（账号级覆盖在 config_accounts.yaml.accounts.<id>.imagegen）----
+imagegen:
+  engine: "文生图MCN"
+  channel: "303"                    # Qwen-Image INT8
+  prompt_framework: "五层提示词"     # image-prompt-engineer：主体/环境/光线/技术摄影/风格 + 负向
+  cover_3_4: "1080×1440"            # 封面竖版（3:4）
+  cover_16_9: "1280×720"            # 封面横版（16:9）
+  body_1_1: "1024×1024"             # 正文图（1:1）
+  micro_1_1: "1080×1080"            # 微头条图（1:1）
+  video_9_16: "1080×1920"           # 视频封面（9:16）
+
+# ---- 视频/配音默认（账号级覆盖在 config_accounts.yaml）----
+media:
+  voiceover_backend: "edge"         # 默认微软神经音色（联网自然）；离线回退 index
+  voice_a: "zh-CN-XiaoxiaoNeural"
+  voice_b: "zh-CN-YunjianNeural"
+  video_aspect: "16:9"
+  video_fps: 30
+
+# ---- 合规默认（硬闸，不许降级）----
+compliance:
+  absolute_words: "禁"               # 绝对化词（最/第一/顶级）一律替换
+  ai_annotation: "必须标注"          # 用 AI 辅助必须开「AI 辅助创作」标识
+  original_first: true               # 好文勾选「原创 + 首发」
+  source_list: "发布稿不带来源清单"   # 用户确认：只留发布内容
+  no_meta_residue: true              # 去掉版本号/字数/内部备注
+
+# ---- 发布默认 ----
+publish:
+  auto_annotate_ai: true
+  title_ab_test: true                # 先发 A 标题 2h 看点击率，再改 B 标题

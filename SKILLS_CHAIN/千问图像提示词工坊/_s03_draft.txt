@@ -1,0 +1,20 @@
+=== 主体 (subject) ===
+漫画手帐拼贴页上：中央一张手撕纸边黄色便利贴（留白待排版），便利贴右上角贴半透明冰蓝和纸胶带；便利贴下方一行三个小漫画分格（手绘线条），三个火柴人小格：第一个高举号牌举手抢购，第二个托腮思考，第三个拿放大镜看票据；右下角一枚珊瑚红圆形印章（空白待排版）和一个大问号贴纸
+
+=== 动作 (action) ===
+便利贴和三个小格漫画静置在纸面上，三个火柴人姿势各异，问号在右下角稍微倾斜仿佛刚弹入画面
+
+=== 环境 (environment) ===
+漫画手帐纸页为底，纯白纸面有极淡纸纤维纹理，柔和顶光漫射，画面四周留白充足，分层纸雕拼贴感，画面顶部和中部有漫画分格线
+
+=== 文字 (text) ===
+无
+
+=== 风格 (style) ===
+cartoon comic hand-drawn illustration, colored pencil hatching strokes, doodle outline, flat color with watercolor wash, layered paper cut-out collage, comic panel border edges visible, deliberately un-slick editorial feel, soft diffused lighting, visible paper fibers, crafted stationery aesthetic, cartoon sticker style
+
+=== 画质 (quality) ===
+8K, detailed hand-drawn paper texture, stop-motion paper cut-out look, warm editorial handmade vibe
+
+=== 负向 (negative) ===
+低分辨率，低画质，畸形，AI感，扭曲，模糊，真人皮肤，硬阴影，塑料感，光泽，金属，3D渲染，霓虹色，文字，字母，logo，水印，抖动，变形，米黄或牛皮纸整页底色，3D翻页透视，画面内任何文字，photorealistic photo style

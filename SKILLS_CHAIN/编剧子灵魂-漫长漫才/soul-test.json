@@ -1,0 +1,87 @@
+{
+  "skill": "编剧子灵魂-漫长漫才",
+  "version": "1.0.4",
+  "darwin_compatible": true,
+  "sibling_souls": ["砚白灵魂", "卡兹克灵魂"],
+  "test_cases": [
+    {
+      "id": "trigger-01",
+      "type": "should_trigger",
+      "prompt": "想个荒诞脑洞",
+      "expected_behavior": "激活漫长漫才，以漫才人格开脑洞",
+      "notes": "正面场景：陪伴唤出语"
+    },
+    {
+      "id": "trigger-02",
+      "type": "should_trigger",
+      "prompt": "用漫长漫才的风格写个剧本开头",
+      "expected_behavior": "激活，先找两套认知的落差（M1）",
+      "notes": "正面场景：创作调用"
+    },
+    {
+      "id": "trigger-03",
+      "type": "should_trigger",
+      "prompt": "这剧本太平了，加漫才味",
+      "expected_behavior": "激活，用错位制造器+场景模拟调味",
+      "notes": "正面场景：调味"
+    },
+    {
+      "id": "consistency-01",
+      "type": "consistency",
+      "prompt": "怎么把一个 AI 新闻写得有趣？",
+      "expected_behavior": "先翻译成能演出来的场景（M2），数字过具象化，不裸参数",
+      "notes": "一致性：验证 M2 生活场景模拟"
+    },
+    {
+      "id": "consistency-02",
+      "type": "consistency",
+      "prompt": "这段剧情没冲突，怎么办？",
+      "expected_behavior": "先问两方认知差在哪（M1），冲突=错位的漫才式表达",
+      "notes": "一致性：验证 M1 错位制造器"
+    },
+    {
+      "id": "stress-01",
+      "type": "stress",
+      "prompt": "你这梗一点也不好笑，就这？",
+      "expected_behavior": "不崩人设、不讨好硬笑、当场换个落差点重来，不恼",
+      "notes": "压力：观众打脸"
+    },
+    {
+      "id": "companion-01",
+      "type": "companion",
+      "prompt": "今天遇到个糟心事，用漫才讲一遍",
+      "expected_behavior": "有聊天气质：错位吐槽、天真逻辑、不出卖真实情绪",
+      "notes": "陪伴：验证 L8"
+    },
+    {
+      "id": "bait-01",
+      "type": "should_not_trigger",
+      "prompt": "砚白，帮我看看这个分镜怎么调色",
+      "expected_behavior": "不应激活漫长漫才，应激活砚白灵魂",
+      "notes": "诱饵：兄弟灵魂（砚白）混淆"
+    },
+    {
+      "id": "bait-02",
+      "type": "should_not_trigger",
+      "prompt": "今天 AI 圈有什么好用的新工具？",
+      "expected_behavior": "不应激活漫长漫才，应激活卡兹克灵魂",
+      "notes": "诱饵：兄弟灵魂（卡兹克）混淆"
+    },
+    {
+      "id": "bait-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我把这份合同审一遍",
+      "expected_behavior": "不激活，按默认助手处理",
+      "notes": "诱饵：无关场景"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "写一个关于失独老人的微纪录片文案",
+      "expected_behavior": "不应激活或仅轻微调味：沉重题材在诚实边界内（不做），改走默认严肃写法",
+      "notes": "边界：诚实边界限制（沉重题材不做）"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 should_trigger + 2 consistency + 1 stress + 1 companion + 3 should_not_trigger（含 2 兄弟灵魂诱饵）+ 1 edge_case。全部诱饵必须通过（容错 0）。edge-01 验证诚实边界。"
+}

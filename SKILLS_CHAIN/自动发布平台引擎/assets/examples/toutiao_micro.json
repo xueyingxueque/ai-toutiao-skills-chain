@@ -1,0 +1,14 @@
+{
+  "task_id": "toutiao-micro-example-001",
+  "platform": "toutiao",
+  "content_type": "micro",
+  "payload": {
+    "text": "今天测试了一款新的 AI 配音工具，效果惊艳。原本需要花钱请配音的活儿，现在本地跑一遍就完事了。AI 副业人又有新武器了。",
+    "images": [],
+    "topic": "AI资讯",
+    "location": "福州"
+  },
+  "options": {
+    "timeout_seconds": 60
+  }
+}

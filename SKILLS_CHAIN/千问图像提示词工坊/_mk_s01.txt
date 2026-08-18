@@ -1,0 +1,20 @@
+=== 主体 (subject) ===
+黄昏森林底部大树的树洞，一只煤球精灵从树洞探出半个身子：圆滚滚的黑色小毛球（直径约10厘米），两只亮晶晶的白色圆眼睛，头顶一根可爱的黑色小呆毛，圆身体上有细微的绒毛质感。精灵好奇地仰头望向树洞上方斜落的光柱
+
+=== 动作 (action) ===
+精灵从树洞缓缓探出，保持仰头姿势，头顶呆毛微微颤动，白色圆眼睛睁大望向光柱方向，光柱中有细小的尘埃光粒缓缓飘落
+
+=== 环境 (environment) ===
+黄昏森林地面：深棕色湿润泥土、绿色苔藓覆盖的树根、几朵红白相间的小蘑菇、几片枯黄落叶。金色黄昏阳光从树叶缝隙斜落成多道暖金光柱，树洞阴影深邃。画面四周森林虚化，右上方留白透出天空光
+
+=== 文字 (text) ===
+无
+
+=== 风格 (style) ===
+宫崎骏手绘动画风格，赛璐璐手绘质感，淡彩水彩背景，圆润简洁线条，暖金黄昏色调与森林绿互补色，自然有灵氛围，神秘生物可爱化，soft hand-painted texture, cel animation style, warm golden hour lighting with volumetric light shafts, forest green and amber palette, whimsical natural fantasy
+
+=== 画质 (quality) ===
+8K, hand-painted cel animation, rich painterly detail, warm sunset atmosphere, depth of field, studio ghibli inspired
+
+=== 负向 (negative) ===
+低分辨率，低画质，畸形，扭曲，模糊，写实照片感，3D渲染，CG感，塑料感，卡通夸张过度，文字，字母，logo，水印，噪点，过曝，人物，人脸，赛博，机械，恐怖，黑暗血腥

@@ -1,0 +1,20 @@
+=== 主体 (subject) ===
+一张手撕纸边的米白旧票据放在漫画手帐拼贴页上，票据中央盖一枚巨大的珊瑚红圆章，印章内有空白圆形区域留待后期排版，票据右上角贴半透明冰蓝和纸胶带，左下角一张黄色便利贴，票据周围用炭灰手绘虚线框和涂鸦箭头装饰
+
+=== 动作 (action) ===
+票据静置在纸面上，红章像刚盖下微微凹陷，周围有手绘的炭灰虚线框和涂鸦小箭头，纸张边缘轻微翘起
+
+=== 环境 (environment) ===
+漫画手帐纸页为底，纯白纸面有极淡纸纤维纹理，柔和顶光漫射，画面四周留白充足，分层纸雕拼贴感
+
+=== 文字 (text) ===
+无
+
+=== 风格 (style) ===
+cartoon comic hand-drawn illustration, colored pencil hatching strokes, doodle outline, flat color with watercolor wash, layered paper cut-out collage, comic panel border edges visible, deliberately un-slick editorial feel, soft diffused lighting, visible paper fibers, crafted stationery aesthetic, cartoon sticker style
+
+=== 画质 (quality) ===
+8K, detailed hand-drawn paper texture, stop-motion paper cut-out look, warm editorial handmade vibe
+
+=== 负向 (negative) ===
+低分辨率，低画质，畸形，AI感，扭曲，模糊，真人皮肤，硬阴影，塑料感，光泽，金属，3D渲染，霓虹色，文字，字母，logo，水印，抖动，变形，米黄或牛皮纸整页底色，3D翻页透视，画面内任何文字，photorealistic photo style

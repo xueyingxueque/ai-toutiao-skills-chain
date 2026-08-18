@@ -1,0 +1,20 @@
+=== 主体 (subject) ===
+一个巨大的发光数字计数器悬浮在深黑太空中，冷青色发光数字正在显示（画面留白待后期排版），计数器下方有数据流如星河般流淌，四周漂浮数据粒子
+
+=== 动作 (action) ===
+计数器静止，冷青数字辉光柔和而醒目，下方数据星河缓缓流动，数字面板有轻微的科幻质感辉光
+
+=== 环境 (environment) ===
+深黑太空背景，计数器悬于中央偏上，下方是流动的数据光河，冷青色调主导，四周留黑充足，科技史诗大片氛围
+
+=== 文字 (text) ===
+无（画面内数字由后期排版，生图不写字）
+
+=== 风格 (style) ===
+cinematic sci-fi epic, 35mm anamorphic lens, shallow depth of field, cool cyan digital glow, dark moody grade with deep blacks, film grain, soft halation, high contrast, 未来科技计数器概念艺术, 影视级, anamorphic bokeh
+
+=== 画质 (quality) ===
+8K cinematic still, 35mm anamorphic, restrained film grain, dark epic mood, deep blacks, cyan glow highlight rolloff
+
+=== 负向 (negative) ===
+低分辨率，低画质，畸形，扭曲，模糊，塑料感，光泽，3D渲染感，卡通，文字，字母，logo，水印，噪点过多，过曝，人物，人脸，米黄底，亮度过高，商业广告感

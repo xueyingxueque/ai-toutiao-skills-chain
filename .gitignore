@@ -1,0 +1,23 @@
+# 缓存 / 编译产物
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+venv/
+.venv/
+
+# 临时 / 备份
+*.bak
+*_backup_*
+SKILL_backup_*.md
+
+# 操作系统
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 运行产物（不应入库）
+outputs/
+segments/
+音频/
+audio/

@@ -1,0 +1,20 @@
+=== 主体 (subject) ===
+一扇巨大的金属数据门矗立在深黑太空中，门体为深灰钛合金材质表面有发光的青色电路纹路，门缝微微开启泄出冷青辉光，门后是深邃的数字星河（无数光点组成的银河），门前的空间漂浮着细小的数据粒子
+
+=== 动作 (action) ===
+门体静止，门缝的青色辉光从缝隙向外倾泻形成光瀑，数据粒子在光中缓缓漂浮流动，画面有微妙的能量涌动感
+
+=== 环境 (environment) ===
+深海般的纯黑太空背景，无地平线，只有漂浮的数据光粒，冷青色调主导，四周留黑充足，科技史诗大片氛围
+
+=== 文字 (text) ===
+无
+
+=== 风格 (style) ===
+cinematic sci-fi epic, 35mm anamorphic lens, shallow depth of field, cool cyan lighting with silhouette rim light, dark moody grade, film grain, soft halation, high contrast, 深海太空数据门概念艺术, 影视级概念设定, anamorphic bokeh
+
+=== 画质 (quality) ===
+8K cinematic still, 35mm anamorphic, restrained film grain, dark sci-fi epic mood, deep blacks, cyan highlight rolloff
+
+=== 负向 (negative) ===
+低分辨率，低画质，畸形，扭曲，模糊，塑料感，光泽，3D渲染感，卡通，文字，字母，logo，水印，噪点过多，过曝，人物，人脸，米黄底，亮度过高，商业广告感

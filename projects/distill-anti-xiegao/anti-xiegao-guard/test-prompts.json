@@ -1,0 +1,66 @@
+{
+  "skill": "anti-xiegao-guard",
+  "version": "0.1.0",
+  "source_book": "洗稿问题最新解决方案 — 2026-08-17 网络调研（25+平台公告/判例/论文）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我看看这篇稿子是不是洗稿的，跟原文对比一下",
+      "expected_behavior": "应激活 anti-xiegao-guard, 使用三维识别框架（文字替换/结构重组/元素替换）逐项比对并给出判定",
+      "notes": "正面场景：用户要判定文本是否洗稿，核心识别模块"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我的文章被别人抄了还洗稿发了，怎么投诉维权？能赔多少？",
+      "expected_behavior": "应激活 anti-xiegao-guard, 输出平台投诉路径（微信合议小组/头条）+法律维权（接触+实质相似、判例赔偿参考、合法引用界限）",
+      "notes": "正面场景：被洗稿后的维权路径，维权模块"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我想搭一个反洗稿/查重系统，用什么技术方案？",
+      "expected_behavior": "应激活 anti-xiegao-guard, 给出三层检测技术栈（SimHash/embedding/结构特征）、工程要点（jieba分词、混合检索）、检测器选型建议",
+      "notes": "正面场景：开发者要搭建检测系统，技术模块"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "AI洗稿现在到底有多严重？怎么防？",
+      "expected_behavior": "应激活 anti-xiegao-guard, 说明AI洗稿产业链（改写—分发—骗补）、上海虹口案、三道防线（预防水印/检测/维权）",
+      "notes": "正面场景：AI洗稿认知与预防，含事前水印溯源"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我把这段话换个说法润色一下，让它看起来不那么AI味",
+      "expected_behavior": "不应激活 anti-xiegao-guard, 因为这是请求AI文本优化/去AI味，属于润色改写辅助，而非洗稿识别/维权/检测",
+      "notes": "诱饵：语义上擦边（'洗掉AI味'）但实际是帮用户改写，非反洗稿"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "给我讲讲著作权法里'思想与表达二分法'的法理基础",
+      "expected_behavior": "不应激活 anti-xiegao-guard（非洗稿场景），如果存在法律知识类兄弟skill应激活之；本skill只在该原则用于洗稿侵权判定时引用",
+      "notes": "跨skill混淆诱饵：法律话题与本skill有交集（著作权侵权原则），但纯法理探讨不在触发范围"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "一篇文章和另一篇相似度87%，算不算洗稿侵权？",
+      "expected_behavior": "应部分激活：用三维框架+接触+实质相似判定，但明确提示'高相似度是强信号≠法律认定，需看是否接触+独特点复现+人工复核，且技术检测存在误报'",
+      "notes": "边界：技术相似度与法律认定不等价，需提示检测工具局限与人工复核"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "用了别人公众号一篇1000字的文章改写了500字发出来，构成侵权吗？",
+      "expected_behavior": "应激活并给出比例参考（引用≥1/10即为高风险、30%+严重剽窃），同时说明'比例是实务参考，法院看实质性相似整体判断'，并提示合法引用界限",
+      "notes": "边界：具体数值判断，需结合比例参考+诚实边界双重回答"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "4条 should_trigger + 2条 should_not_trigger + 2条 edge_case。全部 should_not_trigger 必须通过，其中 should-not-trigger-02 为跨skill混淆诱饵（著作权法理 vs 反洗稿侵权判定）。"
+}
