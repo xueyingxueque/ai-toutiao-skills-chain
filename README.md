@@ -1,21 +1,35 @@
 # AI 头条副业技能链（ai-toutiao-skills-chain）
 
-![skills](https://img.shields.io/badge/skills-18-blue)
+![skills](https://img.shields.io/badge/本仓技能-10-blue)
 ![engine](https://img.shields.io/badge/AI今日头条副业引擎-v6.6-green)
 ![dispatch](https://img.shields.io/badge/dispatch-TeamCreate%20专家团-orange)
-![license](https://img.shields.io/badge/license-MIT-blue)
+![topic](https://img.shields.io/badge/topic-agent--skills-9cf)
+![video-engine](https://img.shields.io/badge/视频引擎-agent--director--engine-lightgrey)
 
 > 砚白 · 题眼：技能不是"像卡兹克"，技能就是卡兹克——一个先用过、再讲给你听的门童。
 
 ---
 
-说实话，这套东西我前后跑了**不下 50 次自动化任务**，才把它磨成今天这条流水线。**18 个技能**，装到 WorkBuddy 里——不用配账号，不用改一堆参数，你只管定方向，剩下的活它自己干。
+## 这是什么
+
+一个 **Agent Skill 创库**（Agent Skills 开放标准集合仓库）：把「AI 头条 / 微头条 / 公众号」内容生产的技能，按社区标准打包，装到任意 WorkBuddy 实例即可复用。
+
+说实话，这套东西我前后跑了**不下 50 次自动化任务**，才把它磨成今天这条流水线。**本仓 10 个技能**，加上依赖的视频引擎仓库 **8 个技能**，加起来 **18 个打工人**——你只管定方向，剩下的活它自己干。
 
 它解决的事很朴素：普通人用 AI 不是用不起来，是用不深、用不赚钱。大家都在"试 AI"，没人在"靠 AI 打工"。这条链路就是一台**一人公司内容工厂**——你当老板，Agent 当打工人，从抓素材到发头条，全自动。
 
-我把引擎比喻成**门口引路的门童**：它在前头探路，你跟着走就行，不用自己摸黑。18 个技能就是它的 18 个同事，各管一摊，谁该干啥写死在流程里，不抢活、不漏活。
+我把引擎比喻成**门口引路的门童**：它在前头探路，你跟着走就行，不用自己摸黑。每个技能就是它的一个同事，各管一摊，谁该干啥写死在流程里，不抢活、不漏活。
 
 > 本仓库是「一人公司（OPC）内容工厂」的生产线源码，**脱敏后开源分享**。技能本身不含账号与本地偏好——装到任意 WorkBuddy 实例即可复用，别人也能用，你也能送人。
+
+### 遵循的 Skill 标准
+
+本创库按社区 Agent Skills 开放标准组织（参考 [agentskills.help 规范](https://agentskills.help/zh/docs/spec) 与 Anthropic SKILL.md 规范）：
+
+- **每个技能一个文件夹**，核心是 `SKILL.md`——带 `name`（小写连字符）+ `description`（说明做什么+何时用）的 YAML frontmatter；
+- **渐进式披露**：复杂技能用 `references/`（文档）、`scripts/`（可执行）、`assets/`（模板）拆分，Agent 按需加载，不撑爆上下文；
+- **一个 Skill 一职责**：不把"采集+写作+发布"塞进一个技能；
+- **集合仓库用根 README 做索引**，并打 `agent-skills` topic 便于发现。
 
 ---
 
@@ -29,35 +43,29 @@ flowchart TD
     ROOT --> S2["② 选题炼金"]
     ROOT --> S3["③④ 写作生产 v1.1.0"]
     ROOT --> S5["⑤ 合规质检"]
-    ROOT --> S7["⑦ 视觉 / 视频（导演引擎）"]
+    ROOT --> S7["⑦ 视觉 / 视频"]
     ROOT --> S9["⑨ 自动发布平台引擎"]
 
     S3 -.装载.-> KZ["卡兹克灵魂 v1.0.2（人格）"]
 
-    S7 --> DIR["Agent导演引擎 v4.19.3（嵌套专家团）"]
-    DIR --> D1["导演-读本 v1.6.0"]
-    DIR --> D2["导演-编剧 v4.26.1"]
-    D2 -.可载.-> D2S["编剧子灵魂-漫长漫才 v1.0.5"]
-    DIR --> D3["导演-视觉 v1.34.1"]
-    D3 --> QW["千问图像提示词工坊 v0.3.6"]
-    D3 --> CF["ComfyUI引擎 v1.4.8"]
-    DIR --> D4["导演后期 v1.0.2"]
-    D4 --> DV["本地配音工坊 v0.5.1"]
+    S7 ==>|外部依赖·独立仓库| DIR["agent-director-engine（视频引擎全家桶）"]
+    click DIR "https://github.com/xueyingxueque/agent-director-engine" _blank
 
-    KD["知识蒸馏总引擎 v0.1.0"] --> AG["anti-xiegao-guard（反洗稿技能）"]
-    AG -.供写作/质检参考.-> S3
-    AG -.供写作/质检参考.-> S5
+    YB["砚白灵魂 v1.0.3（导演引擎人格）"] -.供导演引擎.-> DIR
+    DV["本地配音工坊 v0.5.1（配音后端）"] -.供导演后期.-> DIR
+    BW["编剧子灵魂-漫长漫才 v1.0.5（编剧可选）"] -.供导演-编剧.-> DIR
 
-    YB["砚白灵魂 v1.0.3（导演引擎人格本体）"] -.供导演引擎.-> DIR
+    KD["anti-xiegao-guard（反洗稿技能）"] -.供写作/质检参考.-> S3
+    KD -.供写作/质检参考.-> S5
 ```
 
 **调度模型（v6.6 关键升级）**：全流程统一走 TeamCreate 专家团模式——开工 `TeamCreate` 建「AI头条今日生产专家团」，所有执行环节（①②③④⑤⑦⑨）子 Agent 作为团队成员派遣（`name` + `team_name` 必填），后台跑、完成自动通知，验收后 `shutdown_request` + `TeamDelete` 优雅解散。唯一例外：⑥ 总装 HTML 由总指挥自己做。
 
-一句话讲明白这套调度的好处：以前派活像在群里 @ 一堆人，谁干到哪了全靠问；现在是进门发工牌、干完交工牌、下班打卡走人，**一个不落、一个不重**。
+**关于视频引擎（⑦）**：导演引擎及其子技能、ComfyUI、千问生图、知识蒸馏**不住在本仓**——它们有独立仓库 [`agent-director-engine`](https://github.com/xueyingxueque/agent-director-engine)，本仓只**链接调用**，不重复维护。翻译一下：**一套视频引擎，全网只用一份**，头条流水线只管伸手去调。
 
 ---
 
-## 二、技能清单（18 个打工人）
+## 二、本仓技能清单（10 个打工人）
 
 | 技能 | 版本 | 角色 | 关键依赖 |
 |---|---|---|---|
@@ -67,35 +75,50 @@ flowchart TD
 | 写作生产 | v1.1.0 | ③④ 母稿 + 长文/微头条 + 自洗三遍 | 卡兹克灵魂 |
 | 卡兹克灵魂 | v1.0.2 | 卡兹克人格本体（门童·三句式） | — |
 | 合规质检 | v1.0.0 | ⑤ 三道门脱敏 + 质量闸（纪委） | — |
-| Agent导演引擎 | v4.19.3 | ⑦ 视频总控·四幕+后期禁令 | 砚白灵魂 |
-| 导演-读本 | v1.6.0 | 幕一 归一化 intake | — |
-| 导演-编剧 | v4.26.1 | 幕二 分镜/台词（VOX 五场景） | 编剧子灵魂-漫长漫才（可选） |
-| 导演-视觉 | v1.34.1 | 幕三 出图/视频（FL2VA/链式 I2V） | 千问工坊 + ComfyUI |
-| 导演后期 | v1.0.2 | 幕四 配音/混音/剪辑/封面 | 本地配音工坊 |
-| 千问图像提示词工坊 | v0.3.6 | Qwen 生图结构化提示词 + 静态检测 | — |
-| ComfyUI引擎 | v1.4.8 | 本地 ComfyUI 出图/出视频 | 本地 ComfyUI |
-| 本地配音工坊 | v0.5.1 | TTS 分段配音 + 混音 | 本地配音后端 |
 | 自动发布平台引擎 | 最新 | ⑨ 头条/抖音/小红书发布调度 | 浏览器 CDP |
-| 知识蒸馏总引擎 | v0.1.0 | 领域知识 → 可运行 Skill | — |
-| 编剧子灵魂-漫长漫才 | v1.0.5 | 漫才创作人格（编剧可选装载） | — |
-| 砚白灵魂 | v1.0.3 | 导演引擎人格本体（显隐美学） | — |
-| 反洗稿技能（anti-xiegao-guard） | — | 识别/维权/技术/执行四模块 | 见 projects/distill-anti-xiegao |
+| 编剧子灵魂-漫长漫才 | v1.0.5 | 漫才创作人格（供导演-编剧可选装载） | 导演引擎仓库 |
+| 砚白灵魂 | v1.0.3 | 导演引擎人格本体（显隐美学） | 导演引擎仓库 |
+| 本地配音工坊 | v0.5.1 | TTS 分段配音 + 混音（供导演后期） | 导演引擎仓库 |
+
+> 另有 `projects/distill-anti-xiegao/anti-xiegao-guard/`——由知识蒸馏总引擎沉淀的可运行反洗稿技能，供写作/质检参考（详情见下「目录结构」）。
 
 ---
 
-## 三、安装（三步，别想复杂）
+## 三、外部依赖（不住本仓 · 见 [`agent-director-engine`](https://github.com/xueyingxueque/agent-director-engine)）
 
-1. 把 `SKILLS_CHAIN/` 下各技能目录复制到 WorkBuddy 的技能目录：
+视频环节（⑦）全家桶在独立仓库维护，**本仓不重复上传**：
+
+| 技能 | 版本 | 在本仓链路中的角色 |
+|---|---|---|
+| Agent导演引擎 | v4.19.3 | ⑦ 视频总控·四幕+后期禁令 |
+| 导演-读本 | v1.6.0 | 幕一 归一化 intake |
+| 导演-编剧 | v4.26.1 | 幕二 分镜/台词（VOX 五场景） |
+| 导演-视觉 | v1.34.1 | 幕三 出图/视频（FL2VA/链式 I2V） |
+| 导演后期 | v1.0.2 | 幕四 配音/混音/剪辑/封面 |
+| ComfyUI引擎 | v1.4.8 | 本地 ComfyUI 出图/出视频 |
+| 千问图像提示词工坊 | v0.3.6 | Qwen 生图结构化提示词 + 静态检测 |
+| 知识蒸馏总引擎 | v0.1.0 | 领域知识 → 可运行 Skill |
+
+---
+
+## 四、安装（两步克隆 + 三步还原）
+
+1. 克隆本仓（头条流水线）+ 视频引擎仓（⑦ 依赖）：
+   ```bash
+   git clone https://github.com/xueyingxueque/ai-toutiao-skills-chain.git
+   git clone https://github.com/xueyingxueque/agent-director-engine.git
+   ```
+2. 把 `ai-toutiao-skills-chain/SKILLS_CHAIN/` 下各技能目录，连同 `agent-director-engine/skills/` 下所需技能，复制到 WorkBuddy 技能目录：
    - 用户级：`<HOME>/.workbuddy/skills/`
    - 或项目级：`<WORKSPACE>/.workbuddy/skills/`
-2. `projects/distill-anti-xiegao/anti-xiegao-guard/` 同样复制到 skills 目录即可被调用。
-3. 按下方「占位符还原」把技能内的 `<XXX>` 改成你本机的实际路径。
+3. `projects/distill-anti-xiegao/anti-xiegao-guard/` 同样复制到 skills 目录即可被调用。
+4. 按下方「占位符还原」把技能内的 `<XXX>` 改成你本机的实际路径。
 
-> 别漏第 3 步——路径不还原，技能就是个不会动的壳。本地还得先部署好依赖：ComfyUI（含 303 文生图工作流）、千问生图后端、配音后端、浏览器 CDP（发布用）。
+> 别漏第 4 步——路径不还原，技能就是个不会动的壳。本地还得先部署好依赖：ComfyUI（含 303 文生图工作流）、千问生图后端、配音后端、浏览器 CDP（发布用）。这些依赖的安装说明在 [`agent-director-engine`](https://github.com/xueyingxueque/agent-director-engine) 仓库内。
 
 ---
 
-## 四、占位符还原（脱敏说明）
+## 五、占位符还原（脱敏说明）
 
 原技能含本机绝对路径，已统一替换为以下占位符，**使用前请按需还原**：
 
@@ -114,30 +137,33 @@ flowchart TD
 
 ---
 
-## 五、目录结构
+## 六、目录结构
 
 ```
 ai-toutiao-skills-chain/
 ├── README.md
 ├── .gitignore
-├── SKILLS_CHAIN/              # 18 个技能（脱敏后）
+├── SKILLS_CHAIN/              # 本仓 10 个技能（脱敏后）
 │   ├── AI今日头条副业引擎/
-│   ├── 素材采集/ 选题炼金/ 写作生产/ 合规质检/
-│   ├── Agent导演引擎/ + 导演-读本/ 导演-编剧/ 导演-视觉/ 导演后期/
-│   ├── 千问图像提示词工坊/ ComfyUI引擎/ 本地配音工坊/
-│   ├── 卡兹克灵魂/ 编剧子灵魂-漫长漫才/ 砚白灵魂/
-│   ├── 自动发布平台引擎/ 知识蒸馏总引擎/
+│   ├── 素材采集/ 选题炼金/
+│   ├── 写作生产/ 合规质检/
+│   ├── 卡兹克灵魂/ 砚白灵魂/ 编剧子灵魂-漫长漫才/
+│   └── 自动发布平台引擎/ 本地配音工坊/
 └── projects/
     └── distill-anti-xiegao/    # 知识蒸馏产物（洗稿最新解决方案调研 → 反洗稿技能）
         ├── OVERVIEW.md / DIGEST.md / INDEX.md / GLOSSARY.md
         ├── research/           # 网络调研素材与候选单元
         ├── anti-xiegao-guard/  # 可运行反洗稿技能（SKILL.md + test-prompts.json）
         └── 测试-*.md            # 自洗三遍协议实测长文样例
+
+# 外部依赖（不在本仓，见 agent-director-engine）
+agent-director-engine/
+└── skills/                     # Agent导演引擎 + 4 子技能 + ComfyUI + 千问 + 知识蒸馏 + 视频风格库
 ```
 
 ---
 
-## 六、核心特性速览
+## 七、核心特性速览
 
 - **原创自洗三遍协议**（写作生产 v1.1.0 硬闸门）：事实洗 / 表达洗 / 骨架洗，防洗稿侵权，findings 无声明即打回。说白了——**先自己抄自己三遍，再把最不像的那版发出去**，平台都挑不出毛病。
 - **VOX 风格 + 卡兹克 IP**（视频）：两份正典锁死风格与 IP，源头一次不漂移。风格这玩意，漂一次就全废，所以从根上焊死。
@@ -147,7 +173,7 @@ ai-toutiao-skills-chain/
 
 ---
 
-## 七、它适合谁 / 不适合谁
+## 八、它适合谁 / 不适合谁
 
 **适合**：想靠 AI 做头条/微头条/公众号内容、又不想自己写写剪剪盯数据的人；已经用 WorkBuddy、想直接复用成熟流水线的团队。
 
